@@ -2,7 +2,7 @@
 
 A paged LLM inference engine built from scratch in pure Python, PyTorch, and Triton (no C++/CUDA extensions, no vLLM or SGLang code). Serves `Qwen/Qwen3-0.6B` (BF16) over an OpenAI-compatible HTTP/SSE API on a single RTX 4070 SUPER, climbing an 11-step ablation ladder from naive generation to matched-KV parity checks against vLLM `0.34.0`.
 
-**Full technical deep-dive (layer-by-layer mechanics, single-file walkthroughs, and 32-Q design FAQ):** [docs/writeup.md](docs/writeup.md)
+**Full technical deep-dive (layer-by-layer mechanics, single-file walkthroughs, and 32-Q design FAQ):** [Read on ElvStudy](https://elvern18.github.io/ElvStudy/inference-ladder/) *(also mirrored in-repo at [docs/writeup.md](docs/writeup.md))*
 
 ![inference-ladder system architecture](docs/img/01-system-architecture.png)
 
@@ -82,7 +82,7 @@ uv run python -m bench.ladder --full --include-http    # 3-seed publishable swee
 
 ## Deep-Dive Index
 
-Read the full mechanism walkthrough in [docs/writeup.md](docs/writeup.md):
+Read the full mechanism walkthrough on [ElvStudy](https://elvern18.github.io/ElvStudy/inference-ladder/) (or in-repo at [docs/writeup.md](docs/writeup.md)):
 
 1. [System Topology, Roofline & Headline Results](docs/writeup.md#1-system-topology-roofline-and-results)
 2. [The Memory Wall: Model Traps & 16-Token Paged KV](docs/writeup.md#2-the-memory-wall) (`model/`, `kv/{cache,blocks}.py`)
