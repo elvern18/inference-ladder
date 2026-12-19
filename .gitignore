@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+tests/.cache/
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+.pytest_cache/
+results/ladder/
+results/ladder-full/
